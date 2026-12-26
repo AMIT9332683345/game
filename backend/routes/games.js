@@ -76,4 +76,34 @@ router.post('/:slug/play', async (req, res) => {
   }
 });
 
+
+// Upload a custom standalone HTML5 game into MongoDB
+const crypto = require('crypto');
+router.post('/upload', async (req, res) => {
+  try {
+    const { slug, title, category, categoryLabel, desc, htmlBundle } = req.body || {};
+    if (!title || !htmlBundle) return res.status(400).json({ error: 'title and htmlBundle are required' });
+    const safeSlug = (slug || title.toLowerCase().replace(/[^a-z0-9]+/g, '-')).slice(0, 48);
+    const sha256 = crypto.createHash('sha256').update(htmlBundle).digest('hex');
+    const game = await Game.findOneAndUpdate(
+      { slug: safeSlug },
+      {
+        slug: safeSlug,
+        title: String(title).slice(0, 80),
+        category: ['stickman', 'car', 'simple'].includes(category) ? category : 'simple',
+        categoryLabel: String(categoryLabel || 'Custom HTML5').slice(0, 40),
+        desc: String(desc || 'Custom uploaded HTML5 game.').slice(0, 240),
+        sha256,
+        sizeBytes: Buffer.byteLength(htmlBundle, 'utf8'),
+        htmlBundle,
+        version: '1.0.0'
+      },
+      { upsert: true, new: true }
+    ).select('-htmlBundle');
+    res.status(201).json({ ok: true, game });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to save uploaded game' });
+  }
+});
+
 module.exports = router;

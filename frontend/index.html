@@ -114,22 +114,20 @@
           </div>
           <div class="hidden sm:block leading-none">
             <div class="text-sm font-extrabold tracking-[0.14em] text-slate-100">SHADOW<span class="text-sky-400">FORGE</span></div>
-            <div class="text-[9px] font-medium tracking-[0.2em] text-slate-400 mt-0.5 uppercase">Mongo • Cached • Adaptive</div>
+            <div class="text-[9px] font-medium tracking-[0.2em] text-slate-400 mt-0.5 uppercase">HTML5 Arcade</div>
           </div>
         </button>
-
-        <nav class="flex items-center gap-1 ml-1 sm:ml-4">
-          <button data-tab="games" class="tab-btn active px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-slate-300">Games</button>
-          <button data-tab="cache" class="tab-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-slate-300 whitespace-nowrap">DB &amp; Cache</button>
-          <button data-tab="stack" class="tab-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-slate-300 whitespace-nowrap">Deploy Stack</button>
-        </nav>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="perfBtn" title="Adaptive PC Performance Settings" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700/70 hover:border-sky-400/50 text-[11px] font-semibold text-slate-200 transition">
+        <button id="perfBtn" title="Graphics Settings" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700/70 hover:border-sky-400/50 text-[11px] font-semibold text-slate-200 transition">
           <span id="perfDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span id="perfLabel" class="mono uppercase">AUTO</span>
           <span id="fpsChip" class="hidden md:inline mono text-[10px] text-sky-400 pl-1 border-l border-slate-700">60 FPS</span>
+        </button>
+        <button id="openUploadBtn" title="Upload HTML5 Game" class="h-8 px-2.5 rounded-lg bg-slate-900/80 border border-slate-700/70 hover:border-amber-400/60 hover:text-amber-300 flex items-center gap-1 text-[11px] font-semibold text-slate-300 transition shrink-0">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span class="hidden sm:inline">Upload</span>
         </button>
         <button id="muteBtn" title="Toggle Sound" class="w-8 h-8 rounded-lg bg-slate-900/80 border border-slate-700/70 hover:border-sky-400/50 flex items-center justify-center text-slate-300 transition">
           <svg id="soundOnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
@@ -149,13 +147,13 @@
         <div class="relative z-10 p-5 sm:p-8 max-w-2xl space-y-3">
           <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-[10px] sm:text-[11px] font-semibold text-sky-300 uppercase tracking-wider">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-            Live IndexedDB Engine • Auto GPU Scaling
+            37 Playable Games • Play Free
           </div>
-          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-[1.1]">
-            Realistic HTML5 Arcade.<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-sky-400 to-amber-300">Cached From MongoDB.</span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.06]">
+            ShadowForge<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-300 to-amber-300">Play Without Limits.</span>
           </h1>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
-            Atmospheric stickman combat, night parkour, ballistic sniper, wet-asphalt car racing, and physics classics — downloaded once from the MongoDB API, cached inside your browser via IndexedDB, and tuned live to your PC hardware.
+            Cinematic stickman duels, night parkour, ballistic sniper, rain-slicked street racing, and physics classics — automatically tuned to your device for smooth 60 FPS action.
           </p>
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
             <button data-launch="shadow-blade" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-sky-900/50 transition flex items-center gap-2">
@@ -163,19 +161,19 @@
               Play Shadow Blade
             </button>
             <button id="precacheAllHeroBtn" class="px-4 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-600/70 text-slate-200 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Cache All Games
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+              Browse All Games
             </button>
           </div>
         </div>
         <div class="hidden lg:flex relative z-10 ml-auto p-6 flex-col gap-2.5 text-right">
           <div class="glass-panel rounded-xl px-4 py-2.5">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">Detected Hardware</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">Graphics Tier</div>
             <div id="heroHwText" class="mono text-xs font-semibold text-sky-300 mt-0.5">Profiling…</div>
           </div>
           <div class="glass-panel rounded-xl px-4 py-2.5">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">Browser Cache</div>
-            <div id="heroCacheText" class="mono text-xs font-semibold text-amber-300 mt-0.5">0 / 37 Cached</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">Library</div>
+            <div class="mono text-xs font-semibold text-amber-300 mt-0.5">37 Games Ready</div>
           </div>
         </div>
       </div>
@@ -198,119 +196,6 @@
       <!-- GAME GRID -->
       <div id="gameGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
     </section>
-
-    <!-- ==================== VIEW: DB & CACHE INSPECTOR ==================== -->
-    <section id="view-cache" class="hidden space-y-5">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div class="glass-panel rounded-xl p-4">
-          <div class="text-[11px] uppercase tracking-wider text-slate-400">IndexedDB Engine</div>
-          <div id="statCacheStatus" class="text-xl font-bold text-emerald-400 mt-1">Ready</div>
-          <div class="text-[11px] text-slate-500 mt-0.5 mono">ShadowForgeCacheDB v1</div>
-        </div>
-        <div class="glass-panel rounded-xl p-4">
-          <div class="text-[11px] uppercase tracking-wider text-slate-400">Cached Bundles</div>
-          <div id="statCachedCount" class="text-xl font-bold text-sky-400 mt-1">0 / 37</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">Instant local execution</div>
-        </div>
-        <div class="glass-panel rounded-xl p-4">
-          <div class="text-[11px] uppercase tracking-wider text-slate-400">Browser Footprint</div>
-          <div id="statCacheSize" class="text-xl font-bold text-amber-400 mt-1">0 KB</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">Stored locally in browser</div>
-        </div>
-        <div class="glass-panel rounded-xl p-4">
-          <div class="text-[11px] uppercase tracking-wider text-slate-400">Adaptive Profile</div>
-          <div id="statHwTier" class="text-xl font-bold text-slate-100 mt-1">AUTO</div>
-          <div id="statHwSpecs" class="text-[11px] text-slate-500 mt-0.5 mono">—</div>
-        </div>
-      </div>
-
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-base font-bold text-white">MongoDB Collection: <span class="mono text-sky-400">games</span></h2>
-            <p class="text-xs text-slate-400 mt-0.5">Preview each game document as stored in MongoDB Atlas. When a user hits Play, the bundle downloads once from Render and caches into browser IndexedDB for zero-latency replays.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button id="precacheAllBtn" class="px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition">Pre-Cache All</button>
-            <button id="clearCacheBtn" class="px-3.5 py-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-semibold transition">Clear Browser Cache</button>
-          </div>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[680px]">
-            <thead>
-              <tr class="border-b border-slate-700/70 text-[10px] uppercase tracking-wider text-slate-400">
-                <th class="py-2.5 pr-3">Game / Slug</th>
-                <th class="py-2.5 px-3">Category</th>
-                <th class="py-2.5 px-3">Version</th>
-                <th class="py-2.5 px-3">Payload</th>
-                <th class="py-2.5 px-3">Cache Status</th>
-                <th class="py-2.5 px-3">SHA-256</th>
-                <th class="py-2.5 pl-3 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="cacheTableBody" class="divide-y divide-slate-800/80 text-xs"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div id="docInspectorBox" class="hidden glass-panel rounded-2xl p-4 sm:p-5 space-y-2">
-        <div class="flex items-center justify-between">
-          <div class="text-xs font-semibold text-sky-300 mono" id="docInspectorTitle">Document JSON</div>
-          <button id="closeDocBtn" class="text-xs text-slate-400 hover:text-white">Close</button>
-        </div>
-        <pre id="docInspectorJson" class="mono text-[11px] leading-relaxed bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 overflow-x-auto text-slate-300 max-h-72"></pre>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW: DEPLOY STACK ==================== -->
-    <section id="view-stack" class="hidden space-y-5">
-      <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
-        <div>
-          <h2 class="text-lg font-bold text-white">Production Architecture: Vercel + Render + MongoDB Atlas</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">A complete deployable source archive (<span class="mono text-sky-300">shadowforge-fullstack.zip</span>) accompanies this portal with the Express/Mongoose API, MongoDB seed script, Service Worker, and Vercel configuration.</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="rounded-xl bg-slate-950/80 border border-slate-700/60 p-4 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-white">1. MongoDB Atlas</span>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">DATABASE</span>
-            </div>
-            <p class="text-xs text-slate-400 leading-relaxed">Stores complete game HTML5 bundles, version hashes (<span class="mono">sha256</span>), metadata, adaptive engine defaults, play counts, and leaderboards inside the <span class="mono text-slate-200">games</span> and <span class="mono text-slate-200">scores</span> collections.</p>
-          </div>
-          <div class="rounded-xl bg-slate-950/80 border border-slate-700/60 p-4 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-white">2. Render Web Service</span>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 font-semibold">BACKEND API</span>
-            </div>
-            <p class="text-xs text-slate-400 leading-relaxed">Node.js + Express + Mongoose API serving gzipped bundles with <span class="mono text-slate-200">ETag</span> &amp; <span class="mono text-slate-200">Cache-Control: public, max-age=31536000, immutable</span> headers. Includes <span class="mono text-slate-200">render.yaml</span> and <span class="mono text-slate-200">seed.js</span>.</p>
-          </div>
-          <div class="rounded-xl bg-slate-950/80 border border-slate-700/60 p-4 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-white">3. Vercel Edge + Browser</span>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-semibold">FRONTEND</span>
-            </div>
-            <p class="text-xs text-slate-400 leading-relaxed">Lightweight portal UI that checks <span class="mono text-slate-200">IndexedDB</span> first. On first play it fetches once from Render, caches locally with Service Worker + IndexedDB, then executes entirely on the user's GPU/CPU.</p>
-          </div>
-        </div>
-        <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-4 space-y-2">
-          <div class="text-xs font-semibold text-sky-300">API Endpoints Included in <span class="mono">backend/routes/games.js</span></div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mono text-[11px] text-slate-300">
-            <div class="p-2 rounded bg-slate-900/80 border border-slate-800"><span class="text-emerald-400 font-bold">GET</span> /api/games — List metadata (fast catalog)</div>
-            <div class="p-2 rounded bg-slate-900/80 border border-slate-800"><span class="text-emerald-400 font-bold">GET</span> /api/games/:slug/bundle — Full game HTML/JS + ETag</div>
-            <div class="p-2 rounded bg-slate-900/80 border border-slate-800"><span class="text-amber-400 font-bold">POST</span> /api/games/:slug/play — Increment play counter</div>
-            <div class="p-2 rounded bg-slate-900/80 border border-slate-800"><span class="text-sky-400 font-bold">GET/POST</span> /api/scores/:slug — Global leaderboard</div>
-          </div>
-        </div>
-        <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-4 space-y-2">
-          <div class="text-xs font-semibold text-amber-300">Quick Deploy Sequence</div>
-          <ol class="text-xs text-slate-300 space-y-1.5 list-decimal list-inside leading-relaxed">
-            <li>Create a free <span class="font-semibold text-white">MongoDB Atlas</span> cluster and copy your <span class="mono text-sky-300">MONGODB_URI</span>.</li>
-            <li>Deploy <span class="mono text-sky-300">backend/</span> to <span class="font-semibold text-white">Render</span>, add <span class="mono">MONGODB_URI</span> &amp; <span class="mono">CORS_ORIGIN</span> env vars, then run <span class="mono bg-slate-800 px-1.5 py-0.5 rounded">npm run seed</span> once.</li>
-            <li>Deploy <span class="mono text-sky-300">frontend/</span> to <span class="font-semibold text-white">Vercel</span>, set <span class="mono">API_URL</span> in <span class="mono">index.html</span> to your Render URL, and you're live!</li>
-          </ol>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- ==================== PC PERFORMANCE MODAL ==================== -->
@@ -318,14 +203,14 @@
     <div class="glass-panel rounded-2xl w-full max-w-md p-5 space-y-4 border-slate-600/60 shadow-2xl">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-base font-bold text-white">Adaptive PC Performance</h3>
-          <p class="text-[11px] text-slate-400">Scales resolution (DPR), particles, reflections &amp; lighting automatically.</p>
+          <h3 class="text-base font-bold text-white">Graphics Settings</h3>
+          <p class="text-[11px] text-slate-400">Adjust visual quality for smoother gameplay.</p>
         </div>
         <button id="closePerfModal" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm">✕</button>
       </div>
       <div id="hwProfileBox" class="rounded-xl bg-slate-950/85 border border-slate-800 p-3.5 grid grid-cols-2 gap-2.5 text-[11px]"></div>
       <div class="space-y-2">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Graphics Quality Mode</div>
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Quality Preset</div>
         <div id="qualityModeGrid" class="grid grid-cols-5 gap-1.5">
           <button data-qmode="auto" class="qmode-btn py-2 rounded-lg text-[11px] font-bold border border-slate-700 bg-slate-900 text-slate-200 transition">AUTO</button>
           <button data-qmode="low" class="qmode-btn py-2 rounded-lg text-[11px] font-bold border border-slate-700 bg-slate-900 text-slate-200 transition">LOW</button>
@@ -352,7 +237,6 @@
         </div>
       </div>
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <span id="playerCacheBadge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-semibold text-emerald-300 mono">CACHED</span>
         <span id="playerFps" class="mono text-[10px] px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-sky-300">60 FPS</span>
         <button id="playerQualityBtn" class="mono text-[10px] px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 font-semibold uppercase">HIGH</button>
         <button id="pauseGameBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200">Pause</button>
@@ -371,8 +255,8 @@
             <svg class="w-6 h-6 text-sky-400 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
           </div>
           <div>
-            <div id="loaderTitle" class="text-sm font-bold text-white">Fetching from MongoDB API…</div>
-            <div id="loaderStep" class="mono text-[11px] text-sky-300 mt-1">Connecting to Render edge…</div>
+            <div id="loaderTitle" class="text-sm font-bold text-white">Loading game…</div>
+            <div id="loaderStep" class="mono text-[11px] text-sky-300 mt-1">Preparing graphics…</div>
           </div>
           <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
             <div id="loaderBar" class="h-full progress-sheen rounded-full transition-all duration-150" style="width: 15%"></div>
@@ -398,6 +282,59 @@
       <!-- Controls Hint -->
       <div id="controlsHint" class="hidden md:flex absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 px-3 py-1 rounded-full bg-black/55 border border-slate-700/60 text-[10px] text-slate-300 mono pointer-events-none"></div>
     </div>
+  </div>
+
+  <!-- ==================== UPLOAD CUSTOM HTML5 GAME MODAL ==================== -->
+  <div id="uploadModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl w-full max-w-md p-5 space-y-4 border-slate-600/60 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white">Upload HTML5 Game</h3>
+          <p class="text-[11px] text-slate-400">Add any standalone <span class="mono text-sky-300">.html</span> game file directly to your library.</p>
+        </div>
+        <button id="closeUploadModal" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Game Title</label>
+          <input id="upTitle" type="text" placeholder="e.g. Midnight Drift Pro" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-300 mb-1">Category</label>
+            <select id="upCategory" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-400">
+              <option value="stickman">Stickman</option>
+              <option value="car">Car Racing</option>
+              <option value="tactical">Tactical</option>
+              <option value="simple">Simple HTML5</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-300 mb-1">HTML File (.html)</label>
+            <input id="upFile" type="file" accept=".html,.htm" class="w-full text-[11px] text-slate-300 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-md file:border-0 file:bg-sky-600 file:text-white file:text-[10px] file:font-bold hover:file:bg-sky-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Short Description (Optional)</label>
+          <input id="upDesc" type="text" placeholder="Fast-paced browser game…" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <button id="submitUploadBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-bold shadow-lg transition">
+          Add &amp; Save Game
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM UPLOADED GAME IFRAME OVERLAY ==================== -->
+  <div id="customFrameOverlay" class="hidden fixed inset-0 z-[55] bg-[#05070b] flex flex-col">
+    <div class="h-12 px-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="closeCustomFrameBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200">← Exit</button>
+        <div id="customFrameTitle" class="text-sm font-bold text-white truncate">Custom Game</div>
+      </div>
+      <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/35">USER GAME</span>
+    </div>
+    <iframe id="customGameFrame" class="flex-1 w-full h-full border-0 bg-black" sandbox="allow-scripts allow-pointer-lock"></iframe>
   </div>
 
   <!-- TOAST -->
@@ -553,14 +490,10 @@
       const dot = document.getElementById('perfDot');
       const pBtn = document.getElementById('playerQualityBtn');
       const heroHw = document.getElementById('heroHwText');
-      const statTier = document.getElementById('statHwTier');
-      const statSpecs = document.getElementById('statHwSpecs');
-      if (lbl) lbl.textContent = this.mode === 'auto' ? `AUTO · ${p.label}` : p.label;
+      if (lbl) lbl.textContent = this.mode === 'auto' ? `${p.label}` : p.label;
       if (pBtn) pBtn.textContent = p.label;
       if (dot) dot.className = 'w-2 h-2 rounded-full ' + ({low:'bg-amber-400',medium:'bg-sky-400',high:'bg-emerald-400',ultra:'bg-violet-400'}[this.activeTier]);
       if (heroHw) heroHw.textContent = `${this.cores} Cores • ${this.ram ? this.ram + 'GB • ' : ''}${p.label}`;
-      if (statTier) statTier.textContent = this.mode === 'auto' ? `AUTO (${p.label})` : p.label;
-      if (statSpecs) statSpecs.textContent = `${this.cores}T • ${this.ram || '?'}GB • DPR ${window.devicePixelRatio || 1}`;
       document.querySelectorAll('.qmode-btn').forEach(b => {
         const active = b.dataset.qmode === this.mode;
         b.className = 'qmode-btn py-2 rounded-lg text-[11px] font-bold border transition ' + (active ? 'bg-sky-500 border-sky-400 text-white shadow' : 'border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500');
@@ -570,11 +503,11 @@
       const box = document.getElementById('hwProfileBox');
       if (box) {
         box.innerHTML = `
-          <div><div class="text-slate-500">CPU Threads</div><div class="mono font-semibold text-slate-100">${this.cores} Logical Cores</div></div>
-          <div><div class="text-slate-500">Memory Hint</div><div class="mono font-semibold text-slate-100">${this.ram ? this.ram + ' GB RAM' : 'Browser Restricted'}</div></div>
-          <div><div class="text-slate-500">Display DPR</div><div class="mono font-semibold text-slate-100">${(window.devicePixelRatio||1).toFixed(2)}×</div></div>
-          <div><div class="text-slate-500">Recommended Tier</div><div class="mono font-semibold text-sky-300 uppercase">${this.detectedTier}</div></div>
-          <div class="col-span-2 pt-1 border-t border-slate-800"><div class="text-slate-500">Renderer</div><div class="mono text-[10px] text-slate-300 truncate">${this.gpu}</div></div>
+          <div><div class="text-slate-500">Processor</div><div class="mono font-semibold text-slate-100">${this.cores} Cores</div></div>
+          <div><div class="text-slate-500">System Memory</div><div class="mono font-semibold text-slate-100">${this.ram ? this.ram + ' GB RAM' : 'Standard'}</div></div>
+          <div><div class="text-slate-500">Screen Scale</div><div class="mono font-semibold text-slate-100">${(window.devicePixelRatio||1).toFixed(2)}×</div></div>
+          <div><div class="text-slate-500">Suggested Quality</div><div class="mono font-semibold text-sky-300 uppercase">${this.detectedTier}</div></div>
+          <div class="col-span-2 pt-1 border-t border-slate-800"><div class="text-slate-500">Display Engine</div><div class="mono text-[10px] text-slate-300 truncate">${this.gpu}</div></div>
         `;
       }
     }
@@ -739,7 +672,7 @@
     async init() {
       try {
         await new Promise((resolve, reject) => {
-          const req = indexedDB.open('ShadowForgeCacheDB', 1);
+          const req = indexedDB.open('ShadowForgeGamesDB', 1);
           req.onupgradeneeded = (e) => {
             const db = e.target.result;
             if (!db.objectStoreNames.contains('bundles')) {
@@ -751,8 +684,6 @@
         });
         await this.syncFromIDB();
       } catch(e) {
-        const el = document.getElementById('statCacheStatus');
-        if (el) el.textContent = 'Memory Fallback';
       }
       this.ready = true;
       renderAll();
@@ -808,7 +739,7 @@
         });
       }
       renderAll();
-      toast('Browser IndexedDB cache cleared.');
+      toast('Saved data cleared.');
     },
     stats() {
       let kb = 0;
@@ -871,19 +802,19 @@
         <article class="game-card rounded-2xl overflow-hidden flex flex-col">
           <div class="relative aspect-[16/10] overflow-hidden bg-slate-950">
             <img src="${g.cover}" alt="${g.title}" class="card-img w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#090d14] via-transparent to-black/30"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#090d14] via-black/10 to-black/35"></div>
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-200 bg-black/25 pointer-events-none">
+              <div class="w-12 h-12 rounded-full bg-sky-500/90 text-white flex items-center justify-center shadow-xl">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="ml-0.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+            </div>
             <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
               <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border backdrop-blur-md ${catBadge}">${g.categoryLabel}</span>
             </div>
-            <div class="absolute top-2.5 right-2.5">
-              ${cached
-                ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/20 border border-emerald-400/45 text-emerald-300 backdrop-blur-md mono">● CACHED</span>`
-                : `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-900/75 border border-slate-600/60 text-slate-300 backdrop-blur-md mono">${g.sizeKB} KB</span>`
-              }
-            </div>
+
             <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[10px] mono text-slate-300">
-              <span>v${g.version}</span>
-              <span>★ ${g.rating} • ${best > 0 ? 'Best ' + best : (g.plays/1000).toFixed(1) + 'k plays'}</span>
+              <span>★ ${g.rating}</span>
+              <span>${best > 0 ? 'Best ' + best : (g.plays/1000).toFixed(1) + 'k plays'}</span>
             </div>
           </div>
           <div class="p-4 flex-1 flex flex-col gap-2.5">
@@ -891,87 +822,21 @@
               <h3 class="text-sm font-bold text-white leading-snug">${g.title}</h3>
               <p class="text-xs text-slate-400 mt-1 leading-relaxed">${g.desc}</p>
             </div>
-            <div class="mt-auto pt-2 flex items-center gap-2">
-              <button data-launch="${g.slug}" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-sky-500/90 to-blue-600/90 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-bold transition shadow-md">
-                ${cached ? '⚡ Play Instant' : '↓ Fetch & Play'}
+            <div class="mt-auto pt-2">
+              <button data-launch="${g.slug}" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500/90 to-blue-600/90 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-bold transition shadow-md flex items-center justify-center gap-1.5">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Play Now
               </button>
-              <button data-inspect="${g.slug}" title="View MongoDB Document" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-xs mono transition">{ }</button>
             </div>
           </div>
         </article>
       `;
     }).join('');
     grid.querySelectorAll('[data-launch]').forEach(b => b.addEventListener('click', () => launchGame(b.dataset.launch)));
-    grid.querySelectorAll('[data-inspect]').forEach(b => b.addEventListener('click', () => {
-      switchTab('cache');
-      inspectDoc(b.dataset.inspect);
-    }));
   }
 
-  function renderCacheTable() {
-    const st = GameCache.stats();
-    const hC = document.getElementById('heroCacheText');
-    const sC = document.getElementById('statCachedCount');
-    const sSz = document.getElementById('statCacheSize');
-    if (hC) hC.textContent = `${st.count} / ${st.total} Cached (${st.kb} KB)`;
-    if (sC) sC.textContent = `${st.count} / ${st.total}`;
-    if (sSz) sSz.textContent = `${st.kb} KB`;
-    const tbody = document.getElementById('cacheTableBody');
-    if (!tbody) return;
-    tbody.innerHTML = GAMES_CATALOG.map(g => {
-      const cached = GameCache.has(g.slug);
-      return `
-        <tr class="hover:bg-slate-900/50 transition">
-          <td class="py-2.5 pr-3">
-            <div class="font-semibold text-slate-100">${g.title}</div>
-            <div class="mono text-[10px] text-slate-500">${g.slug}</div>
-          </td>
-          <td class="py-2.5 px-3 text-slate-300 capitalize">${g.category}</td>
-          <td class="py-2.5 px-3 mono text-slate-300">v${g.version}</td>
-          <td class="py-2.5 px-3 mono text-slate-300">${g.sizeKB} KB</td>
-          <td class="py-2.5 px-3">
-            ${cached
-              ? `<span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[10px] font-bold mono">INDEXEDDB</span>`
-              : `<span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 text-[10px] font-semibold mono">REMOTE DB</span>`
-            }
-          </td>
-          <td class="py-2.5 px-3 mono text-[10px] text-slate-400">${g.sha256}</td>
-          <td class="py-2.5 pl-3 text-right whitespace-nowrap">
-            <button data-doc="${g.slug}" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-semibold mr-1">JSON</button>
-            <button data-play="${g.slug}" class="px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-bold">Play</button>
-          </td>
-        </tr>
-      `;
-    }).join('');
-    tbody.querySelectorAll('[data-doc]').forEach(b => b.addEventListener('click', () => inspectDoc(b.dataset.doc)));
-    tbody.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => launchGame(b.dataset.play)));
-  }
-
-  function inspectDoc(slug) {
-    const g = GAMES_CATALOG.find(x => x.slug === slug);
-    if (!g) return;
-    const cached = GameCache.get(slug);
-    const box = document.getElementById('docInspectorBox');
-    const title = document.getElementById('docInspectorTitle');
-    const json = document.getElementById('docInspectorJson');
-    const doc = {
-      _id: { $oid: g._id },
-      slug: g.slug,
-      title: g.title,
-      category: g.category,
-      version: g.version,
-      bundleSizeBytes: g.sizeKB * 1024,
-      sha256: g.sha256,
-      storage: 'mongodb+gridfs-inline',
-      cachePolicy: 'public, max-age=31536000, immutable',
-      browserCache: cached ? { status: 'HIT', engine: 'IndexedDB', cachedAt: cached.cachedAt } : { status: 'MISS' },
-      engineConfig: g.engineConfig,
-      stats: { plays: g.plays, rating: g.rating, localBestScore: getBestScore(g.slug) }
-    };
-    title.textContent = `MongoDB Document — games.${g.slug}`;
-    json.textContent = JSON.stringify(doc, null, 2);
-    box.classList.remove('hidden');
-  }
+  function renderCacheTable() {}
+  function inspectDoc() {}
 
   function renderAll() {
     renderGameGrid();
@@ -1116,42 +981,132 @@
     lastTime = performance.now();
   }
 
+  /* Silent background wake-up ping so Render free-tier wakes up while user plays starter games */
+  (function wakeServerSilently() {
+    try {
+      const api = window.SHADOWFORGE_API_URL;
+      if (api && api.startsWith('https://') && !api.includes('YOUR-RENDER-BACKEND')) {
+        fetch(api + '/health', { mode: 'cors', cache: 'no-store' }).catch(() => {});
+      }
+    } catch(e) {}
+  })();
+
+  /* Custom User-Uploaded HTML5 Games Manager */
+  const CustomGames = {
+    key: 'sf_custom_games_v1',
+    list: [],
+    load() {
+      try {
+        const raw = localStorage.getItem(this.key);
+        this.list = raw ? JSON.parse(raw) : [];
+        this.list.forEach(cg => {
+          if (!GAMES_CATALOG.some(g => g.slug === cg.slug)) GAMES_CATALOG.unshift(cg);
+        });
+      } catch(e) { this.list = []; }
+    },
+    save(cg) {
+      this.list.unshift(cg);
+      GAMES_CATALOG.unshift(cg);
+      try { localStorage.setItem(this.key, JSON.stringify(this.list)); } catch(e) {
+        toast('Game is too large for quick local save, running in session memory.');
+      }
+      renderGameGrid();
+    },
+    isCustom(slug) { return this.list.some(c => c.slug === slug); },
+    getHtml(slug) { return this.list.find(c => c.slug === slug)?.htmlBundle || ''; }
+  };
+
+  function openCustomGame(g) {
+    const html = CustomGames.getHtml(g.slug);
+    if (!html) return;
+    document.getElementById('customFrameTitle').textContent = g.title;
+    document.getElementById('customGameFrame').srcdoc = html;
+    document.getElementById('customFrameOverlay').classList.remove('hidden');
+  }
+
+  document.getElementById('closeCustomFrameBtn').addEventListener('click', () => {
+    document.getElementById('customGameFrame').srcdoc = '';
+    document.getElementById('customFrameOverlay').classList.add('hidden');
+  });
+
+  document.getElementById('openUploadBtn').addEventListener('click', () => {
+    document.getElementById('uploadModal').classList.remove('hidden');
+  });
+  document.getElementById('closeUploadModal').addEventListener('click', () => {
+    document.getElementById('uploadModal').classList.add('hidden');
+  });
+  document.getElementById('submitUploadBtn').addEventListener('click', async () => {
+    const title = document.getElementById('upTitle').value.trim();
+    const category = document.getElementById('upCategory').value;
+    const desc = document.getElementById('upDesc').value.trim() || 'Custom uploaded HTML5 game.';
+    const fileInput = document.getElementById('upFile');
+    const file = fileInput.files && fileInput.files[0];
+    if (!title || !file) { toast('Please enter a title and select an .html file.'); return; }
+    const htmlText = await file.text();
+    const slug = 'custom-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 28) + '-' + Date.now().toString(36).slice(-4);
+    const catLabels = { stickman: 'Stickman Custom', car: 'Car Custom', tactical: 'Tactical Custom', simple: 'Custom HTML5' };
+    const cg = {
+      _id: slug, slug, title, category,
+      categoryLabel: catLabels[category] || 'Custom HTML5',
+      version: '1.0', sizeKB: Math.max(1, Math.round(htmlText.length / 1024)),
+      sha256: 'local', rating: 5.0, plays: 1,
+      cover: GAMES_CATALOG[0]?.cover || '',
+      desc, controls: 'Defined inside uploaded game',
+      htmlBundle: htmlText, isCustom: true
+    };
+    CustomGames.save(cg);
+    // Optional sync to Render backend if configured
+    try {
+      const api = window.SHADOWFORGE_API_URL;
+      if (api && api.startsWith('https://') && !api.includes('YOUR-RENDER-BACKEND')) {
+        fetch(api + '/api/games/upload', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slug, title, category, categoryLabel: cg.categoryLabel, desc, htmlBundle: htmlText })
+        }).catch(() => {});
+      }
+    } catch(e) {}
+    document.getElementById('upTitle').value = '';
+    document.getElementById('upDesc').value = '';
+    fileInput.value = '';
+    document.getElementById('uploadModal').classList.add('hidden');
+    toast(`${title} added to your library!`);
+  });
+
   async function launchGame(slug) {
     SFX.unlock();
     SFX.click();
     const g = GAMES_CATALOG.find(x => x.slug === slug);
     if (!g) return;
+    if (CustomGames.isCustom(slug)) { openCustomGame(g); return; }
     activeGameSlug = slug;
     isPaused = false;
     isGameOver = false;
     document.getElementById('playerTitle').textContent = g.title;
-    document.getElementById('playerSubtitle').textContent = `v${g.version} • ${g.sizeKB} KB • ${g.categoryLabel}`;
+    document.getElementById('playerSubtitle').textContent = g.categoryLabel;
     document.getElementById('controlsHint').textContent = g.controls;
     document.getElementById('pauseGameBtn').textContent = 'Pause';
     document.getElementById('stateModal').classList.add('hidden');
     document.getElementById('playerOverlay').classList.remove('hidden');
 
     const alreadyCached = GameCache.has(slug);
-    const badge = document.getElementById('playerCacheBadge');
     const loader = document.getElementById('cacheLoader');
 
     if (!alreadyCached) {
-      badge.textContent = 'FETCHING…';
-      loader.classList.remove('hidden');
+        loader.classList.remove('hidden');
       const bar = document.getElementById('loaderBar');
       const step = document.getElementById('loaderStep');
-      document.getElementById('loaderTitle').textContent = `Downloading ${g.title}…`;
-      bar.style.width = '24%'; step.textContent = 'GET /api/games/' + g.slug + '/bundle (MongoDB)';
+      document.getElementById('loaderTitle').textContent = `Loading ${g.title}…`;
+      bar.style.width = '30%'; step.textContent = 'Loading assets…';
       await sleep(160);
-      bar.style.width = '64%'; step.textContent = `Verifying SHA-256 (${g.sha256})…`;
+      bar.style.width = '72%'; step.textContent = 'Optimizing for your device…';
       await sleep(150);
       await GameCache.store(g);
-      bar.style.width = '100%'; step.textContent = 'Cached into IndexedDB • Launching!';
+      bar.style.width = '100%'; step.textContent = 'Ready!';
       await sleep(120);
       loader.classList.add('hidden');
       renderAll();
     }
-    badge.textContent = alreadyCached ? '⚡ CACHE HIT' : '● CACHED NOW';
+    
     activeGameInstance = createGame(slug);
     if (activeGameInstance.resize) activeGameInstance.resize();
     startLoop();
@@ -2914,7 +2869,7 @@
   });
 
   document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => { SFX.unlock(); SFX.click(); switchTab(b.dataset.tab); }));
-  document.getElementById('brandBtn').addEventListener('click', () => switchTab('games'));
+  document.getElementById('brandBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   document.querySelectorAll('#filterBar .pill-btn').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('#filterBar .pill-btn').forEach(x => x.classList.remove('active'));
     b.classList.add('active');
@@ -2927,12 +2882,9 @@
     SFX.unlock();
     for (const g of GAMES_CATALOG) { if (!GameCache.has(g.slug)) await GameCache.store(g); }
     renderAll();
-    toast('All 7 games cached locally in IndexedDB!');
+    toast('All games ready!');
   };
-  document.getElementById('precacheAllHeroBtn').addEventListener('click', precacheAll);
-  document.getElementById('precacheAllBtn').addEventListener('click', precacheAll);
-  document.getElementById('clearCacheBtn').addEventListener('click', () => GameCache.clearAll());
-  document.getElementById('closeDocBtn').addEventListener('click', () => document.getElementById('docInspectorBox').classList.add('hidden'));
+  const _pbHero = document.getElementById('precacheAllHeroBtn'); if (_pbHero) _pbHero.addEventListener('click', () => document.getElementById('filterBar').scrollIntoView({ behavior: 'smooth' }));
 
   document.getElementById('muteBtn').addEventListener('click', () => {
     SFX.unlock(); SFX.muted = !SFX.muted;
@@ -2955,6 +2907,7 @@
   document.querySelectorAll('[data-launch]').forEach(b => b.addEventListener('click', () => launchGame(b.dataset.launch)));
 
   window.onload = () => {
+    CustomGames.load();
     Perf.init();
     GameCache.init();
     renderAll();

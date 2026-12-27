@@ -1,0 +1,2 @@
+Optional real 2K/4K PBR asphalt texture maps (Albedo, Normal, Roughness):
+Recommended free source: https://polyhaven.com/textures (search "wet asphalt")

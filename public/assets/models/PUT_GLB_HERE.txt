@@ -1,0 +1,6 @@
+Drop any free CC0 / royalty-free supercar 3D model here as:
+  player_car.glb
+
+Recommended free source: https://sketchfab.com (search "supercar glb downloadable")
+The engine automatically loads player_car.glb via GLTFLoader if present!
+If absent, it uses the built-in sculpted aerodynamic supercar mesh.

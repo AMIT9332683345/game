@@ -1,0 +1,9 @@
+Drop any real HDRI sky/lighting file here as:
+  delhi.hdr
+  mumbai.hdr
+  buddh.hdr
+  tokyo.hdr
+
+Recommended free source: https://polyhaven.com/hdris
+The engine automatically loads matching .hdr files via RGBELoader if present!
+If absent, it uses the built-in procedural HDRI softbox environment map.

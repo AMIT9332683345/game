@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>BHARAT APEX GT — 3D PBR Racing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <video id="arVideo" autoplay playsinline muted class="ar-video hidden"></video>
+  <div id="webglRoot"></div>
+
+  <!-- TOP HUD BAR -->
+  <header class="hud-top">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-title">BHARAT <span>APEX GT</span></div>
+        <div class="brand-sub" id="hudTrackName">New Delhi — India Gate</div>
+      </div>
+    </div>
+    <div class="hud-actions">
+      <button id="arBtn" class="pill-btn">AR: OFF</button>
+      <button id="camBtn" class="pill-btn">CAM</button>
+      <button id="qualityBtn" class="pill-btn accent">HIGH</button>
+      <span id="fpsBadge" class="fps-chip">60 FPS</span>
+      <button id="soundBtn" class="pill-btn">SFX</button>
+      <button id="garageBtn" class="pill-btn hidden">Garage</button>
+    </div>
+  </header>
+
+  <!-- 3D SHOWROOM GARAGE / LOBBY -->
+  <aside id="lobbyPanel" class="lobby-panel">
+    <div class="lobby-head">
+      <div class="eyebrow">3D Showroom Garage</div>
+      <h1>Customize &amp; Race</h1>
+    </div>
+
+    <div class="section">
+      <label>Select Location / Track</label>
+      <div class="grid-2" id="trackSelect">
+        <button data-track="delhi" class="opt-btn active">New Delhi<small>India Gate</small></button>
+        <button data-track="mumbai" class="opt-btn">Mumbai<small>Marine Drive</small></button>
+        <button data-track="buddh" class="opt-btn">Buddh Circuit<small>Race Track</small></button>
+        <button data-track="tokyo" class="opt-btn">Tokyo<small>Wangan Night</small></button>
+      </div>
+    </div>
+
+    <div class="section">
+      <label>Car Paint (PBR Clearcoat)</label>
+      <div class="swatch-row" id="paintRow">
+        <button data-color="#1e293b" class="swatch active" style="background:#1e293b" title="Obsidian Slate"></button>
+        <button data-color="#f59e0b" class="swatch" style="background:#f59e0b" title="Apex Gold"></button>
+        <button data-color="#dc2626" class="swatch" style="background:#dc2626" title="Crimson GT"></button>
+        <button data-color="#0284c7" class="swatch" style="background:#0284c7" title="Cobalt Blue"></button>
+        <button data-color="#e2e8f0" class="swatch" style="background:#e2e8f0" title="Pearl White"></button>
+        <button data-color="#059669" class="swatch" style="background:#059669" title="Emerald Carbon"></button>
+      </div>
+    </div>
+
+    <div class="section">
+      <label>Paint Finish</label>
+      <div class="grid-3" id="finishRow">
+        <button data-finish="metallic" class="opt-btn active">Metallic</button>
+        <button data-finish="matte" class="opt-btn">Matte</button>
+        <button data-finish="chrome" class="opt-btn">Chrome</button>
+      </div>
+    </div>
+
+    <div class="section row-between">
+      <label style="margin:0">GT Rear Wing</label>
+      <button id="wingBtn" class="toggle-btn on">ON</button>
+    </div>
+
+    <div class="section">
+      <label>Wheel Rims</label>
+      <div class="grid-3" id="rimRow">
+        <button data-rim="#cbd5e1" class="opt-btn active">Titanium</button>
+        <button data-rim="#f59e0b" class="opt-btn">Gold</button>
+        <button data-rim="#18181b" class="opt-btn">Obsidian</button>
+      </div>
+    </div>
+
+    <button id="raceBtn" class="cta-btn">Start Race</button>
+  </aside>
+
+  <!-- RACE TELEMETRY HUD -->
+  <div id="raceHud" class="race-hud hidden">
+    <div class="tele-card">
+      <div class="tele-speed"><span id="hudSpeed">0</span><small>KM/H</small></div>
+      <div class="nitro-bar"><div id="hudNitro"></div></div>
+      <div class="tele-meta">
+        <span>POS <strong id="hudPos">1/6</strong></span>
+        <span>DIST <strong id="hudDist">0m</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PC KEY HINT -->
+  <div id="pcHint" class="pc-hint">
+    W/↑ Accelerate • S/↓ Brake • A/D Steer • Space Nitro • C Camera
+  </div>
+
+  <!-- MOBILE TOUCH CONTROLLER -->
+  <div id="mobileCtrl" class="mobile-ctrl hidden">
+    <div class="ctrl-group">
+      <button data-k="left" class="t-btn">◀</button>
+      <button data-k="right" class="t-btn">▶</button>
+    </div>
+    <div class="ctrl-group">
+      <button data-k="brake" class="t-btn warn">BRK</button>
+      <button data-k="nitro" class="t-btn amber">NOS</button>
+      <button data-k="gas" class="t-btn go">GAS</button>
+    </div>
+  </div>
+
+  <!-- FINISH MODAL -->
+  <div id="finishModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="eyebrow">Race Complete</div>
+      <h2 id="finishTitle">1st Place!</h2>
+      <p id="finishStats" class="mono"></p>
+      <div class="modal-actions">
+        <button id="replayBtn" class="cta-btn" style="margin:0">Race Again</button>
+        <button id="backGarageBtn" class="pill-btn">Garage</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
